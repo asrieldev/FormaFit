@@ -60,7 +60,7 @@ body[data-role="Admin"] .nav-book-cta,body[data-role="Trainer"] .nav-book-cta{di
 .class-card:after{background:var(--academy-blue);opacity:.14}.class-card:nth-child(2):after{background:var(--academy-red)}.class-meta span,.pill{background:#eaf7fd;color:#276f96}
 .button-primary,.plan-card .button,.session-item .button{background:var(--academy-red);color:#fff}.button-quiet{background:var(--academy-blue);color:#fff}.button-danger{background:var(--academy-red);color:#fff}
 .plan-card.featured{background:var(--academy-blue)!important;color:#fff!important;border-color:var(--academy-blue)!important}.plan-card.featured h3,.plan-card.featured .plan-price{color:#fff}.plan-card.featured p{color:rgba(255,255,255,.82)}
-.account-panel{border-color:transparent!important;background:transparent!important;color:var(--academy-ink);box-shadow:none!important}
+.account-panel{min-width:0;border-color:transparent!important;background:transparent!important;color:var(--academy-ink);box-shadow:none!important}
 .workspace-tabs{top:92px;border-color:var(--academy-line);background:rgba(248,250,252,.86);box-shadow:0 12px 32px rgba(34,91,122,.12)}
 .workspace-tab{color:#557080}.workspace-tab:hover{background:#eaf7fd;color:var(--academy-blue)}.workspace-tab.active,.workspace-tab.active:hover{background:var(--academy-blue);color:#fff}
 .account-panel>h3{color:var(--academy-ink)}.account-panel>p{color:#557080}
@@ -90,8 +90,40 @@ footer{min-height:128px;padding-block:36px;background:#050608;color:rgba(255,255
 
 /* Full-width dark operations shell for administrators. */
 .workspace-profile{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding:18px;border:1px solid var(--academy-line);border-radius:20px;background:#fff;box-shadow:0 14px 35px rgba(34,91,122,.08)}
-.workspace-profile-mark{width:48px;height:48px;display:grid;place-items:center;flex:0 0 auto;border-radius:15px;background:var(--academy-blue);color:#fff;font-weight:820;letter-spacing:-.04em}
+.workspace-profile-mark{width:54px;height:54px;display:grid;place-items:center;flex:0 0 auto;border:1px solid rgba(44,153,214,.22);border-radius:18px;background:linear-gradient(145deg,#eef9ff,#d9f1fc);color:var(--academy-blue);box-shadow:inset 0 1px 0 #fff,0 12px 28px rgba(44,153,214,.14)}
+.workspace-profile-mark .ios-icon{width:27px;height:27px}
+.workspace-profile-copy{min-width:0;flex:1}.workspace-profile-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .workspace-profile h3{margin:0;color:var(--academy-ink);font-size:1.25rem}.workspace-profile p{margin:4px 0 0;color:#557080}
+.profile-role-tag{display:inline-flex;align-items:center;min-height:28px;padding:4px 10px;border:1px solid rgba(44,153,214,.2);border-radius:999px;background:#eef8fd;color:#277aa8;font-size:.72rem;font-weight:750;letter-spacing:.01em}
+body[data-role="Member"] .account-section,body[data-role="Trainer"] .account-section{width:100%;max-width:none;margin:0;padding:126px clamp(24px,5vw,88px) 90px;grid-template-columns:minmax(220px,280px) minmax(0,1000px);justify-content:center;gap:42px;align-items:start;background:radial-gradient(circle at 92% 8%,rgba(44,153,214,.11),transparent 28rem),radial-gradient(circle at 4% 18%,rgba(235,47,51,.055),transparent 24rem),var(--academy-white)}
+body[data-role="Member"] .account-intro,body[data-role="Trainer"] .account-intro{align-self:start;top:104px;padding:24px;border:1px solid rgba(44,153,214,.14);border-radius:24px;background:rgba(255,255,255,.66);box-shadow:0 18px 45px rgba(34,91,122,.09);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+/* Member health surfaces retain Apple Health-style dark contrast inside the light shell. */
+body[data-role="Member"] .ios-highlight,
+body[data-role="Member"] .ios-health-card,
+body[data-role="Member"] .ios-quick-button{border-color:rgba(255,255,255,.1)!important;background:#1c1d21!important;color:#f8fafc!important;box-shadow:0 18px 48px rgba(15,35,49,.18)!important}
+body[data-role="Member"] .ios-highlight h4,
+body[data-role="Member"] .ios-health-card b,
+body[data-role="Member"] .ios-quick-button span{color:#f8fafc!important}
+body[data-role="Member"] .ios-highlight>p,
+body[data-role="Member"] .ios-health-card p,
+body[data-role="Member"] .activity-live-status,
+body[data-role="Member"] .activity-line-labels{color:#aebbc5!important}
+body[data-role="Member"] .ios-card-title strong{color:inherit!important}
+body[data-role="Member"] .ios-quick-button:nth-of-type(1) .ios-icon{color:#ff6b22}
+body[data-role="Member"] .ios-quick-button:nth-of-type(2) .ios-icon{color:#32d74b}
+body[data-role="Member"] .ios-quick-button:nth-of-type(3) .ios-icon{color:#2997ff}
+.member-history{display:grid;gap:14px}
+.member-history>h3,.member-history>p{margin-bottom:0}
+.member-table-card{overflow:hidden;border:1px solid var(--academy-line);border-radius:22px;background:#fff;box-shadow:0 16px 42px rgba(34,91,122,.08)}
+.member-table-card h4{margin:0;padding:20px 22px;border-bottom:1px solid var(--academy-line);color:var(--academy-ink)}
+.member-table-scroll{overflow-x:auto}
+.member-data-table{width:100%;min-width:640px;border-collapse:collapse;color:var(--academy-ink)}
+.member-data-table th,.member-data-table td{padding:15px 22px;text-align:left;vertical-align:middle;border-bottom:1px solid rgba(16,40,58,.09)}
+.member-data-table th{background:#f2f8fb;color:#557080;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.member-data-table td{font-size:.9rem}
+.member-data-table tbody tr:last-child td{border-bottom:0}
+.member-data-table .button{min-height:36px;margin:0;padding:7px 13px;font-size:.78rem}
+.table-empty{text-align:center!important;color:#718896}
 body[data-role="Admin"]{background:#050608;color:#f8fafc;color-scheme:dark}
 body[data-role="Admin"] main{background:radial-gradient(circle at 88% 8%,rgba(44,153,214,.13),transparent 32rem),radial-gradient(circle at 5% 32%,rgba(235,47,51,.06),transparent 28rem),#050608}
 body[data-role="Admin"] .topbar{background:rgba(13,17,23,.72);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 55px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(30px) saturate(1.45);backdrop-filter:blur(30px) saturate(1.45)}
@@ -107,8 +139,10 @@ body[data-role="Admin"] .account-intro h2{color:#f8fafc;font-size:clamp(2.1rem,3
 body[data-role="Admin"] .account-intro>p:last-child{color:#9eafba}
 body[data-role="Admin"] .account-panel{width:100%;min-width:0;margin:0;padding:0;border:0!important;background:transparent!important;color:#f8fafc;box-shadow:none!important}
 body[data-role="Admin"] .workspace-profile{margin:0 0 18px;border-color:rgba(255,255,255,.1);background:linear-gradient(135deg,#171d25,#0e1218);box-shadow:0 22px 60px rgba(0,0,0,.34)}
+body[data-role="Admin"] .workspace-profile-mark{border-color:rgba(100,210,255,.24);background:linear-gradient(145deg,rgba(44,153,214,.28),rgba(44,153,214,.12));color:#72c7f3;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 body[data-role="Admin"] .workspace-profile h3{color:#f8fafc;font-size:1.35rem}
 body[data-role="Admin"] .workspace-profile p{color:#9eafba}
+body[data-role="Admin"] .profile-role-tag{border-color:rgba(100,210,255,.2);background:rgba(44,153,214,.12);color:#8bd5f8}
 body[data-role="Admin"] .workspace-tabs{top:92px;margin:0 0 22px;padding:6px;border-color:rgba(255,255,255,.1);background:rgba(18,23,30,.78);box-shadow:0 18px 50px rgba(0,0,0,.34);-webkit-backdrop-filter:blur(26px) saturate(1.35);backdrop-filter:blur(26px) saturate(1.35)}
 body[data-role="Admin"] .workspace-tab{color:#aab7c0}
 body[data-role="Admin"] .workspace-tab:hover{background:rgba(255,255,255,.07);color:#fff}
@@ -131,4 +165,6 @@ body[data-role="Admin"] .danger-zone{border-color:rgba(235,47,51,.25)!important;
 body[data-role="Admin"] .button-quiet{border:1px solid rgba(255,255,255,.12);background:#202a34;color:#f8fafc}
 body[data-role="Admin"] footer{background:#020304}
 @media(max-width:1100px){body[data-role="Admin"] .account-section{grid-template-columns:1fr;padding-inline:22px}body[data-role="Admin"] .account-intro{position:static}body[data-role="Admin"] .workspace-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){body[data-role="Member"] .account-section,body[data-role="Trainer"] .account-section{grid-template-columns:1fr;padding-inline:22px}body[data-role="Member"] .account-intro,body[data-role="Trainer"] .account-intro{position:static}}
 @media(max-width:620px){body[data-role="Admin"] .account-section{padding:92px 14px 100px}body[data-role="Admin"] .workspace-metrics{grid-template-columns:1fr 1fr}body[data-role="Admin"] .workspace-tabs{top:74px}}
+@media(max-width:620px){body[data-role="Member"] .account-section,body[data-role="Trainer"] .account-section{padding:92px 14px 100px}.workspace-profile{padding:14px}.workspace-profile-mark{width:48px;height:48px;border-radius:15px}}
