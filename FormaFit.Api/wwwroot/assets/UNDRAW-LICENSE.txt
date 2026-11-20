@@ -1,0 +1,17 @@
+FormaFit uses selected unDraw illustrations downloaded from:
+https://undraw.co/search/gym
+
+Illustrations used:
+- Morning Workout
+- Working Out
+- Personal Training
+- Fitness Stats
+- Yoga
+
+Copyright 2026 Katerina Limpitsouni.
+Used under the unDraw license, which permits free commercial and noncommercial
+use, modification, and distribution without attribution. It does not permit
+redistribution as an illustration pack, replication of the unDraw service, or
+use for AI or machine-learning development.
+
+License: https://undraw.co/license
