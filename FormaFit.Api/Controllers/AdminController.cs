@@ -240,6 +240,40 @@ public class AdminController(GymDbContext db) : ControllerBase
         return NoContent();
     }
 
+    [HttpDelete("plans/{id:int}")]
+    public async Task<IActionResult> RemovePlan(int id)
+    {
+        var plan = await db.MembershipPlans
+            .Include(x => x.Memberships)
+            .SingleOrDefaultAsync(x => x.Id == id);
+        if (plan is null) return NotFound();
+
+        if (plan.Memberships.Count == 0)
+        {
+            db.MembershipPlans.Remove(plan);
+            AddAudit("Delete membership plan", nameof(MembershipPlan), id,
+                $"Name={plan.Name}; No membership history existed");
+            await db.SaveChangesAsync();
+            return Ok(new
+            {
+                message = "Membership plan permanently deleted because it had no subscription history.",
+                removed = true,
+                archived = false
+            });
+        }
+
+        plan.IsAvailable = false;
+        AddAudit("Archive membership plan", nameof(MembershipPlan), id,
+            $"Name={plan.Name}; MembershipsRetained={plan.Memberships.Count}");
+        await db.SaveChangesAsync();
+        return Ok(new
+        {
+            message = "Membership plan archived. Existing subscriptions and payment history were retained.",
+            removed = false,
+            archived = true
+        });
+    }
+
     [HttpGet("trainers")]
     public async Task<IActionResult> Trainers() => Ok(await db.Trainers.AsNoTracking()
         .OrderBy(x => x.FullName).Select(x => new

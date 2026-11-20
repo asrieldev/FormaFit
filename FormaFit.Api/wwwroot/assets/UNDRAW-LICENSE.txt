@@ -2,10 +2,24 @@ FormaFit uses selected unDraw illustrations downloaded from:
 https://undraw.co/search/gym
 
 Illustrations used:
+- Activity Tracker
+- Athletes Training
+- Energizer
+- Fitness Guy Avatar
+- Fitness Influencer Avatar
 - Morning Workout
+- Fitness Tracker
+- Healthy Habit
+- Healthy Lifestyle
+- Indoor Bike
+- Male Athlete Avatar
+- Meditation
 - Working Out
 - Personal Training
+- Personal Trainer
 - Fitness Stats
+- Pilates
+- Stability Ball
 - Yoga
 
 Copyright 2026 Katerina Limpitsouni.

@@ -1092,6 +1092,51 @@ public class ApiIntegrationTests(FormaFitFactory factory) : IClassFixture<FormaF
     }
 
     [Fact]
+    public async Task Administrator_deletes_unused_plans_and_archives_plans_with_history()
+    {
+        var (_, adminToken) = await RegisterAndLoginAsAsync(Role.Admin);
+        var (memberId, _) = await RegisterAndLoginAsync();
+        int unusedPlanId;
+        int historicalPlanId;
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<GymDbContext>();
+            var unused = new MembershipPlan
+            {
+                Name = $"Unused {Guid.NewGuid():N}", Price = 19, DurationDays = 30
+            };
+            var historical = new MembershipPlan
+            {
+                Name = $"Historical {Guid.NewGuid():N}", Price = 39, DurationDays = 30
+            };
+            db.MembershipPlans.AddRange(unused, historical);
+            await db.SaveChangesAsync();
+            db.Memberships.Add(new Membership
+            {
+                MemberId = memberId,
+                PlanId = historical.Id,
+                StartsOn = DateOnly.FromDateTime(DateTime.UtcNow),
+                EndsOn = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(29)),
+                Status = MembershipStatus.Cancelled
+            });
+            await db.SaveChangesAsync();
+            unusedPlanId = unused.Id;
+            historicalPlanId = historical.Id;
+        }
+
+        (await SendAuthorizedAsync(HttpMethod.Delete,
+            $"/api/admin/plans/{unusedPlanId}", adminToken)).EnsureSuccessStatusCode();
+        (await SendAuthorizedAsync(HttpMethod.Delete,
+            $"/api/admin/plans/{historicalPlanId}", adminToken)).EnsureSuccessStatusCode();
+
+        using var verifyScope = factory.Services.CreateScope();
+        var verify = verifyScope.ServiceProvider.GetRequiredService<GymDbContext>();
+        Assert.False(await verify.MembershipPlans.AnyAsync(x => x.Id == unusedPlanId));
+        Assert.False((await verify.MembershipPlans.FindAsync(historicalPlanId))!.IsAvailable);
+        Assert.True(await verify.Memberships.AnyAsync(x => x.PlanId == historicalPlanId));
+    }
+
+    [Fact]
     public async Task Administrator_can_deactivate_a_member_and_cancel_active_access()
     {
         var (_, adminToken) = await RegisterAndLoginAsAsync(Role.Admin);
