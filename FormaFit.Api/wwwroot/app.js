@@ -64,8 +64,38 @@ async function loadTrainerAvailability(){
   }catch(error){slot.replaceChildren(Object.assign(create('option','','Availability unavailable'),{value:''}));$('trainerBookingStatus').textContent=error.message;notify(error.message,true)}
 }
 async function applySessionFilters(){const data=new FormData($('sessionFilters'));const query=new URLSearchParams();for(const [key,value] of data)if(String(value).trim())query.set(key,String(value).trim());showSkeletons('sessionsGrid',2);try{renderSessions(await api('sessions?'+query.toString()))}catch(error){errorState('sessionsGrid',error.message)}}
-function renderSessions(sessions){
-  $('sessionCount').textContent=sessions.length;
+function localDateKey(date){const local=new Date(date);local.setMinutes(local.getMinutes()-local.getTimezoneOffset());return local.toISOString().slice(0,10)}
+function renderWeekCalendar(sessions){
+  const now=new Date(),weekStart=new Date(now);weekStart.setHours(0,0,0,0);weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));
+  const weekEnd=new Date(weekStart);weekEnd.setDate(weekEnd.getDate()+7);
+  const weekSessions=sessions.filter(item=>{const starts=new Date(item.startsAt);return starts>=weekStart&&starts<weekEnd});
+  $('sessionCount').textContent=weekSessions.length;
+  const rangeEnd=new Date(weekEnd);rangeEnd.setDate(rangeEnd.getDate()-1);
+  $('weekRange').textContent=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}).format(weekStart)+' – '+new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}).format(rangeEnd);
+  $('calendarUpdated').textContent='Live · '+now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const calendar=$('weekCalendar');calendar.replaceChildren();
+  for(let index=0;index<7;index++){
+    const day=new Date(weekStart);day.setDate(day.getDate()+index);const key=localDateKey(day);
+    const daySessions=weekSessions.filter(item=>localDateKey(item.startsAt)===key);
+    const button=create('button','week-day'+(key===localDateKey(now)?' today':'')+(daySessions.length?' has-events':''));button.type='button';button.dataset.date=key;
+    button.setAttribute('aria-label',new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}).format(day)+` — ${daySessions.length} ${daySessions.length===1?'session':'sessions'}`);
+    const weekday=create('span','week-day-name',new Intl.DateTimeFormat(undefined,{weekday:'narrow'}).format(day));
+    const number=create('strong','week-day-number',String(day.getDate()));
+    const dots=create('span','week-event-dots');for(let dot=0;dot<Math.min(3,daySessions.length);dot++)dots.append(create('i'));
+    const count=create('span','week-day-count',daySessions.length?String(daySessions.length):'—');
+    button.append(weekday,number,dots,count);
+    button.onclick=()=>{navigatePage('schedule');const input=$('sessionFilters').elements.date;input.value=key;applySessionFilters()};
+    calendar.append(button)
+  }
+  const next=[...sessions].filter(item=>new Date(item.startsAt)>now).sort((a,b)=>new Date(a.startsAt)-new Date(b.startsAt))[0];
+  const agenda=$('nextSession');agenda.replaceChildren(create('span','calendar-time-dot'));
+  const detail=create('div');
+  if(next){const starts=new Date(next.startsAt);detail.append(create('strong','',next.class+' · '+starts.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})),create('span','',new Intl.DateTimeFormat(undefined,{weekday:'long',month:'short',day:'numeric'}).format(starts)+' · '+next.trainer+' · '+Math.max(0,next.capacity-next.booked)+' spaces left'))}
+  else detail.append(create('strong','','No upcoming classes'),create('span','','New sessions will appear here automatically.'));
+  agenda.append(detail)
+}
+function renderSessions(sessions,{updateCalendar=false}={}){
+  if(updateCalendar)renderWeekCalendar(sessions);
   $('overviewScore').textContent=Number($('overviewScore').textContent||0)+sessions.length;
   const list=$('sessionsGrid');list.replaceChildren();
   if(!sessions.length){const empty=create('div','empty-state');empty.append(create('strong','','No sessions match your filters.'),create('span','','Clear the filters or check another date.'));list.append(empty);return}
@@ -264,7 +294,7 @@ function applyRoleShell(){
   badge.hidden=role==='Guest';
   badge.textContent=role==='Admin'?'Admin workspace':role==='Trainer'?'Trainer workspace':'Member';
 }
-async function load(){applyRoleShell();showSkeletons('plansGrid');showSkeletons('classesGrid');showSkeletons('sessionsGrid',2);$('overviewScore').textContent='0';const results=await Promise.allSettled([api('plans'),api('classes'),api('sessions')]);if(results[0].status==='fulfilled')renderPlans(results[0].value);else errorState('plansGrid',results[0].reason.message);if(results[1].status==='fulfilled')renderClasses(results[1].value);else errorState('classesGrid',results[1].reason.message);if(results[2].status==='fulfilled')renderSessions(results[2].value);else errorState('sessionsGrid',results[2].reason.message);await account();$('authButton').textContent=token?'Sign out':'Sign in'}
+async function load(){applyRoleShell();showSkeletons('plansGrid');showSkeletons('classesGrid');showSkeletons('sessionsGrid',2);$('overviewScore').textContent='0';const results=await Promise.allSettled([api('plans'),api('classes'),api('sessions')]);if(results[0].status==='fulfilled')renderPlans(results[0].value);else errorState('plansGrid',results[0].reason.message);if(results[1].status==='fulfilled')renderClasses(results[1].value);else errorState('classesGrid',results[1].reason.message);if(results[2].status==='fulfilled')renderSessions(results[2].value,{updateCalendar:true});else errorState('sessionsGrid',results[2].reason.message);await account();$('authButton').textContent=token?'Sign out':'Sign in'}
 function openAuth(){$('authDialog').showModal()}
 async function signOut(){try{await api('auth/logout',{method:'POST'})}catch{}sessionStorage.removeItem('ff_session');sessionStorage.removeItem('ff_role');token=null;$('welcomeTitle').textContent='Summary';navigatePage('home');notify('You are signed out.');await load()}
 $('authButton').onclick=()=>token?signOut():openAuth();
@@ -297,4 +327,13 @@ $('trainerBookingForm').onsubmit=async event=>{
   }catch(error){notify(error.message,true);button.disabled=false}
 };
 async function handlePasswordResetLink(){const params=new URLSearchParams(location.search);const email=params.get('resetEmail'),resetToken=params.get('resetToken');if(!email||!resetToken)return;history.replaceState({},'',location.pathname+location.hash);const password=prompt('Enter a new FormaFit password (12+ characters).');if(!password)return;try{await api('auth/reset-password',{method:'POST',body:JSON.stringify({email,token:resetToken,newPassword:password})});notify('Password reset complete. Sign in with your new password.');openAuth();$('email').value=email}catch(error){notify(error.message,true)}}
+let calendarRefreshInFlight=false;
+async function refreshLiveCalendar(){
+  if(calendarRefreshInFlight||document.hidden)return;
+  calendarRefreshInFlight=true;
+  try{renderWeekCalendar(await api('sessions'))}catch{$('calendarUpdated').textContent='Update unavailable'}finally{calendarRefreshInFlight=false}
+}
+setInterval(refreshLiveCalendar,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLiveCalendar()});
+window.addEventListener('focus',refreshLiveCalendar);
 showPage(currentPage());load();loadTrainers();handlePasswordResetLink();
