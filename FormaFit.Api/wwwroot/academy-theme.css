@@ -1,0 +1,79 @@
+:root{
+  --academy-blue:#2c99d6;
+  --academy-white:#f8fafc;
+  --academy-red:#eb2f33;
+  --academy-ink:#10283a;
+  --academy-line:rgba(16,40,58,.13);
+  --ff-bg:var(--academy-white);
+  --ff-surface:#fff;
+  --ff-surface-raised:#fff;
+  --ff-text:var(--academy-ink);
+  --ff-secondary:#557080;
+  --ff-tertiary:#718896;
+  --ff-line:var(--academy-line);
+  --ff-accent:var(--academy-red);
+}
+html{overflow-x:hidden;background:var(--academy-white)}
+body{overflow-x:hidden;background:var(--academy-white);color:var(--academy-ink)}
+main{background:linear-gradient(180deg,#eaf7fd 0,var(--academy-white) 38rem)}
+.topbar{
+  min-height:78px;height:auto;padding-block:10px;background:rgba(44,153,214,.94);
+  border-bottom:3px solid var(--academy-red);box-shadow:0 10px 35px rgba(17,102,151,.18);
+  -webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25)
+}
+.brand{color:#fff}.brand strong>span{color:#fff}.brand-mark{background:var(--academy-red);color:#fff;box-shadow:0 9px 24px rgba(177,25,29,.25)}
+.desktop-nav{border:0;background:rgba(255,255,255,.12);box-shadow:inset 0 1px rgba(255,255,255,.18)}
+.desktop-nav a,.desktop-nav .nav-button{color:rgba(255,255,255,.82)}
+.desktop-nav a:hover,.desktop-nav a.active,.desktop-nav .nav-button:hover{background:#fff;color:var(--academy-blue);box-shadow:0 8px 20px rgba(14,83,124,.18)}
+.topbar-actions{gap:8px}.nav-book-cta{min-height:42px;padding:10px 16px;border-radius:10px;background:var(--academy-red);color:#fff;box-shadow:0 10px 22px rgba(170,20,24,.22)}
+#authButton{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff}
+.role-badge,body[data-role="Admin"] .role-badge,body[data-role="Trainer"] .role-badge{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.13);color:#fff}
+body[data-role="Admin"] .nav-book-cta,body[data-role="Trainer"] .nav-book-cta{display:none}
+.summary-page{width:min(100%,1600px);padding-top:42px;color:var(--academy-ink)}
+#home .summary-header{display:none}
+.academy-hero{
+  min-height:620px;grid-template-columns:minmax(0,.83fr) minmax(420px,1.17fr);padding:clamp(32px,5vw,74px);
+  border:0;border-radius:32px;background:var(--academy-blue);color:#fff;box-shadow:0 30px 80px rgba(24,126,185,.25)
+}
+.academy-hero::before{content:"";position:absolute;width:390px;height:390px;right:9%;top:5%;border-radius:50%;background:rgba(248,250,252,.13);filter:blur(1px)}
+.academy-hero::after{content:"";position:absolute;width:560px;height:170px;right:-7%;bottom:-12%;border-radius:50%;background:rgba(248,250,252,.32);transform:rotate(-8deg)}
+.academy-hero-copy{position:relative;z-index:3}.academy-hero .metric-label{color:var(--academy-red);font-size:.8rem;letter-spacing:.18em}
+.academy-hero h2{margin:16px 0 18px;font-size:clamp(4.25rem,9vw,9rem);font-weight:820;line-height:.76;letter-spacing:-.085em;color:#fff;text-wrap:balance}
+.academy-hero p:not(.metric-label){max-width:500px;color:rgba(255,255,255,.88);font-size:1.06rem;line-height:1.65}
+.academy-hero .button-primary{background:var(--academy-red);color:#fff}.academy-hero .button-ghost{border-color:rgba(255,255,255,.72);background:#fff;color:var(--academy-blue)}
+.academy-hero-visual{position:relative;z-index:2;min-height:440px;display:grid;place-items:end center;align-self:stretch}
+.academy-hero-visual>span{position:absolute;inset:8% 0 auto;text-align:center;color:rgba(255,255,255,.16);font-size:clamp(4rem,10vw,9rem);font-weight:900;letter-spacing:-.08em}
+.academy-hero .academy-hero-visual img{width:min(100%,650px);height:460px;object-fit:contain;filter:drop-shadow(0 28px 28px rgba(8,62,94,.23));transform:none;animation:hero-float 5.5s ease-in-out infinite}
+.health-card,.quick-actions a,.class-card,.plan-card,.account-item,.workspace-list,.workspace-form,.workspace-metrics div,.fitness-card,.activity-chart,.illustration-rail figure{
+  border-color:var(--academy-line)!important;background:#fff!important;color:var(--academy-ink)!important;box-shadow:0 16px 45px rgba(34,91,122,.09)!important
+}
+.health-card h2 strong,.quick-actions a,.class-card h3,.plan-card h3,.workspace-list strong,.workspace-form h4,.fitness-card strong{color:var(--academy-ink)}
+.health-card p,.quick-actions small,.class-card p,.plan-card p,.workspace-reference,.workspace-field,.attendance-row span{color:#557080}
+.metric-label.activity-orange,.activity-orange,.fitness-blue,.membership-pink,.eyebrow{color:var(--academy-red)!important}
+.health-card>a:hover,.quick-actions a:hover{background:#eef8fd!important}.quick-icon{background:#eaf7fd}.quick-actions a:hover{transform:translateY(-3px)}
+.week-day{border-color:var(--academy-line);background:#f2f8fb;color:#557080}.week-day:hover{background:#e4f4fb;border-color:rgba(44,153,214,.42)}
+.week-day.today .week-day-number,.week-event-dots i,.calendar-time-dot{background:var(--academy-red)}
+.content-section,.dark-section,.account-section,.plans-section,.legal{background:var(--academy-white);color:var(--academy-ink)}
+.section-heading{padding:32px;border-radius:28px;background:linear-gradient(120deg,var(--academy-blue),#52aee1);color:#fff;box-shadow:0 22px 60px rgba(35,128,180,.18)}
+.section-heading .eyebrow{color:#fff!important}.section-heading>div>p:last-child,.dark-section .section-heading>div>p:last-child{color:rgba(255,255,255,.82)}
+.page-illustration{filter:drop-shadow(0 16px 20px rgba(18,82,118,.2))}
+.class-card:after{background:var(--academy-blue);opacity:.14}.class-card:nth-child(2):after{background:var(--academy-red)}.class-meta span,.pill{background:#eaf7fd;color:#276f96}
+.button-primary,.plan-card .button,.session-item .button{background:var(--academy-red);color:#fff}.button-quiet{background:var(--academy-blue);color:#fff}.button-danger{background:var(--academy-red);color:#fff}
+.plan-card.featured{background:var(--academy-blue)!important;color:#fff!important;border-color:var(--academy-blue)!important}.plan-card.featured h3,.plan-card.featured .plan-price{color:#fff}.plan-card.featured p{color:rgba(255,255,255,.82)}
+.account-panel{border-color:transparent;background:transparent;color:var(--academy-ink)}
+.workspace-tabs{top:92px;border-color:var(--academy-line);background:rgba(248,250,252,.86);box-shadow:0 12px 32px rgba(34,91,122,.12)}
+.workspace-tab{color:#557080}.workspace-tab.active{background:var(--academy-blue);color:#fff}
+.workspace-form input,.workspace-form select,.workspace-form textarea,.filter-bar input,.filter-bar select{border-color:var(--academy-line);background:#f7fbfd;color:var(--academy-ink)}
+.danger-zone{border-color:rgba(235,47,51,.3)!important;background:linear-gradient(145deg,#fff,#fff4f4)!important}
+dialog{border-color:rgba(44,153,214,.25);background:#fff;color:var(--academy-ink)}dialog label,.dialog-copy{color:#557080}dialog input,dialog select,dialog textarea{border-color:var(--academy-line);background:#f3f9fc;color:var(--academy-ink)}.dialog-close{color:var(--academy-ink)}
+footer{background:var(--academy-blue);color:rgba(255,255,255,.78);border-top:4px solid var(--academy-red)}footer .brand,footer div a{color:#fff}
+.mobile-nav{background:rgba(248,250,252,.9);border-color:rgba(44,153,214,.25);box-shadow:0 18px 48px rgba(28,97,136,.2)}.mobile-nav a{color:#67808f}.mobile-nav a.active{color:var(--academy-blue)}.mobile-nav a[data-route="schedule"]{background:var(--academy-red);color:#fff}
+:where(a,button,input,select,textarea,summary):focus-visible{outline-color:var(--academy-red)!important}
+@media(max-width:1180px){.nav-book-cta{display:none}.academy-hero{grid-template-columns:1fr 1fr}.academy-hero h2{font-size:clamp(4rem,10vw,7rem)}}
+@media(max-width:720px){
+  .topbar{min-height:68px;padding-block:7px}.summary-page{width:100%;padding:18px 14px 104px}.academy-hero{min-height:650px;display:flex;flex-direction:column;padding:32px 24px 0;border-radius:28px;overflow:hidden}
+  .academy-hero h2{font-size:clamp(4rem,19vw,6.2rem)}.academy-hero p:not(.metric-label){font-size:.96rem}.academy-hero .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .academy-hero-visual{width:100%;min-height:250px}.academy-hero .academy-hero-visual img{width:100%;height:260px}.academy-hero-visual>span{font-size:18vw}
+  .section-heading{padding:24px 20px}.workspace-tabs{top:74px}
+}
+@media(prefers-reduced-motion:reduce){.academy-hero .academy-hero-visual img{animation:none}}

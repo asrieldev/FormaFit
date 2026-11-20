@@ -1137,6 +1137,62 @@ public class ApiIntegrationTests(FormaFitFactory factory) : IClassFixture<FormaF
     }
 
     [Fact]
+    public async Task Administrator_can_delete_a_trainer_and_reassign_linked_records()
+    {
+        var (_, adminToken) = await RegisterAndLoginAsAsync(Role.Admin);
+        var (memberId, _) = await RegisterAndLoginAsync();
+        int removedTrainerId;
+        int replacementTrainerId;
+        int sessionId;
+        int appointmentId;
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<GymDbContext>();
+            var removed = new Trainer
+            {
+                FullName = "Temporary Coach", Email = $"remove-{Guid.NewGuid():N}@example.test",
+                Specialty = "Temporary specialty"
+            };
+            var replacement = new Trainer
+            {
+                FullName = "Replacement Coach", Email = $"replacement-{Guid.NewGuid():N}@example.test",
+                Specialty = "Strength"
+            };
+            db.Trainers.AddRange(removed, replacement);
+            await db.SaveChangesAsync();
+            var gymClassId = await db.GymClasses.Select(x => x.Id).FirstAsync();
+            var session = new ClassSession
+            {
+                GymClassId = gymClassId, TrainerId = removed.Id,
+                StartsAt = DateTime.UtcNow.AddDays(10), Capacity = 12, Room = "Deletion Test"
+            };
+            var appointment = new TrainerAppointment
+            {
+                MemberId = memberId, TrainerId = removed.Id,
+                StartsAt = DateTime.UtcNow.AddDays(11), DurationMinutes = 60, Goal = "Technique"
+            };
+            db.AddRange(session, appointment);
+            await db.SaveChangesAsync();
+            removedTrainerId = removed.Id;
+            replacementTrainerId = replacement.Id;
+            sessionId = session.Id;
+            appointmentId = appointment.Id;
+        }
+
+        var response = await SendAuthorizedAsync(HttpMethod.Delete,
+            $"/api/admin/trainers/{removedTrainerId}?replacementTrainerId={replacementTrainerId}", adminToken);
+        response.EnsureSuccessStatusCode();
+
+        using var verifyScope = factory.Services.CreateScope();
+        var verify = verifyScope.ServiceProvider.GetRequiredService<GymDbContext>();
+        Assert.False(await verify.Trainers.AnyAsync(x => x.Id == removedTrainerId));
+        Assert.Equal(replacementTrainerId, (await verify.ClassSessions.FindAsync(sessionId))!.TrainerId);
+        Assert.Equal(replacementTrainerId, (await verify.TrainerAppointments.FindAsync(appointmentId))!.TrainerId);
+        Assert.Contains(await verify.AuditLogs.ToListAsync(), x =>
+            x.Action == "Delete trainer" && x.EntityId == removedTrainerId.ToString());
+    }
+
+    [Fact]
     public async Task Administrator_can_deactivate_a_member_and_cancel_active_access()
     {
         var (_, adminToken) = await RegisterAndLoginAsAsync(Role.Admin);

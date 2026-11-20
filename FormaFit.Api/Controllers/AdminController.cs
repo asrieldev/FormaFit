@@ -304,6 +304,47 @@ public class AdminController(GymDbContext db) : ControllerBase
         return NoContent();
     }
 
+    [HttpDelete("trainers/{id:int}")]
+    public async Task<IActionResult> DeleteTrainer(int id, [FromQuery] int? replacementTrainerId = null)
+    {
+        var trainer = await db.Trainers.FindAsync(id);
+        if (trainer is null) return NotFound();
+        if (replacementTrainerId == id)
+            return BadRequest(new { message = "Choose a different replacement trainer" });
+
+        var sessions = await db.ClassSessions.Where(x => x.TrainerId == id).ToListAsync();
+        var appointments = await db.TrainerAppointments.Where(x => x.TrainerId == id).ToListAsync();
+        Trainer? replacement = null;
+        if (sessions.Count > 0 || appointments.Count > 0)
+        {
+            if (replacementTrainerId is null)
+                return BadRequest(new
+                {
+                    message = "This trainer has linked sessions or appointments. Choose a replacement trainer before deleting."
+                });
+            replacement = await db.Trainers.SingleOrDefaultAsync(x =>
+                x.Id == replacementTrainerId && x.IsActive);
+            if (replacement is null)
+                return BadRequest(new { message = "The replacement trainer must be active" });
+            foreach (var session in sessions) session.TrainerId = replacement.Id;
+            foreach (var appointment in appointments) appointment.TrainerId = replacement.Id;
+        }
+
+        db.Trainers.Remove(trainer);
+        AddAudit("Delete trainer", nameof(Trainer), id,
+            $"Name={trainer.FullName}; ReplacementId={replacement?.Id}; Sessions={sessions.Count}; Appointments={appointments.Count}");
+        await db.SaveChangesAsync();
+        return Ok(new
+        {
+            message = replacement is null
+                ? $"{trainer.FullName} was permanently deleted."
+                : $"{trainer.FullName} was deleted and linked records were reassigned to {replacement.FullName}.",
+            removed = true,
+            reassignedSessions = sessions.Count,
+            reassignedAppointments = appointments.Count
+        });
+    }
+
     [HttpGet("classes")]
     public async Task<IActionResult> Classes() => Ok(await db.GymClasses.AsNoTracking()
         .OrderBy(x => x.Name).Select(x => new
