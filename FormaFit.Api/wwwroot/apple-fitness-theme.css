@@ -435,6 +435,38 @@ body[data-role="Trainer"] .account-intro{border-inline-start:4px solid #32d74b;p
 .trainer-booking-dialog :focus-visible{outline:3px solid rgba(100,210,255,.72);outline-offset:2px}
 .admin-class-list{margin-top:18px}
 
+/* Premium product pass: native typography, explicit roles and accessible controls. */
+body,button,input,select,textarea{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif}
+.topbar-actions{display:flex;align-items:center;gap:9px}
+.role-badge{min-height:34px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid var(--ff-line);border-radius:999px;background:rgba(255,255,255,.06);color:var(--ff-secondary);font-size:.8125rem;font-weight:650;white-space:nowrap}
+.role-badge[hidden]{display:none}
+body[data-role="Admin"] .role-badge{border-color:rgba(100,210,255,.32);color:#9fddff;background:rgba(100,210,255,.09)}
+body[data-role="Trainer"] .role-badge{border-color:rgba(50,215,75,.32);color:#89ec9a;background:rgba(50,215,75,.09)}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #64d2ff!important;outline-offset:3px!important}
+:where(button,.button,.text-button,.dialog-close,.profile-orb,.mobile-nav a){min-width:44px;min-height:44px}
+.eyebrow,.class-number,.plan-label,.class-meta span,.pill,.session-time span,.session-title span,.session-trainer,.capacity,.account-item span,dialog label,#formError{font-size:max(.8125rem,13px)}
+.workspace-metrics span,.workspace-list p,.workspace-field,.workspace-reference,.attendance-row span,.attendance-row .button{font-size:max(.875rem,14px)}
+.workspace-metrics strong,.score-ring strong,.score-stats strong,.plan-price,.benefits strong{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+.workspace-list p,.workspace-reference,.attendance-row span{line-height:1.55}
+.button:disabled{cursor:not-allowed;opacity:.5;transform:none;box-shadow:none}
+
+@media(max-width:900px){
+  .role-badge{display:none}
+  .attendance-row{align-items:flex-start;flex-wrap:wrap}
+  .attendance-row .button,.attendance-row .text-button{margin-inline-start:0}
+}
+@media(max-width:420px){
+  .topbar{padding-inline:10px}
+  .brand strong{font-size:1rem}
+  #authButton{padding-inline:14px}
+  dialog{padding:24px 18px}
+}
+@media(forced-colors:active){
+  *{box-shadow:none!important}
+  .topbar,.mobile-nav,.workspace-tabs,.health-card,.class-card,.plan-card,.workspace-list,.workspace-form{border:1px solid CanvasText!important;background:Canvas!important;color:CanvasText!important}
+  :where(a,button,input,select,textarea):focus-visible{outline:3px solid Highlight!important}
+}
+
 @media(max-width:720px){
   body[data-role="Admin"] .mobile-nav,body[data-role="Trainer"] .mobile-nav{grid-template-columns:repeat(2,1fr)}
   .trainer-booking-dialog{margin:auto 14px 14px}

@@ -245,6 +245,9 @@ function applyRoleShell(){
   document.querySelector('.account-intro p:last-child').textContent=copy;
   document.querySelectorAll('.desktop-nav [data-route="account"]').forEach(link=>link.textContent=role==='Admin'?'Admin console':role==='Trainer'?'Trainer hub':'My space');
   document.querySelectorAll('.mobile-nav [data-route="account"]').forEach(link=>{const label=role==='Admin'?'Admin':role==='Trainer'?'Trainer':'My Space';link.lastChild.textContent=label});
+  const badge=$('roleBadge');
+  badge.hidden=role==='Guest';
+  badge.textContent=role==='Admin'?'Admin workspace':role==='Trainer'?'Trainer workspace':'Member';
 }
 async function load(){applyRoleShell();showSkeletons('plansGrid');showSkeletons('classesGrid');showSkeletons('sessionsGrid',2);$('overviewScore').textContent='0';const results=await Promise.allSettled([api('plans'),api('classes'),api('sessions')]);if(results[0].status==='fulfilled')renderPlans(results[0].value);else errorState('plansGrid',results[0].reason.message);if(results[1].status==='fulfilled')renderClasses(results[1].value);else errorState('classesGrid',results[1].reason.message);if(results[2].status==='fulfilled')renderSessions(results[2].value);else errorState('sessionsGrid',results[2].reason.message);await account();$('authButton').textContent=token?'Sign out':'Sign in'}
 function openAuth(){$('authDialog').showModal()}
