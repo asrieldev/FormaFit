@@ -364,6 +364,14 @@ dialog { border-radius:26px; background:#1c1d22; box-shadow:0 35px 100px rgba(0,
 .ios-highlight>p { max-width:620px; color:var(--ff-secondary); font-size:1.05rem }
 .ios-bar-chart { height:130px; display:flex; align-items:end; gap:10px; margin-top:22px; padding-top:18px; border-top:1px solid var(--ff-line) }
 .ios-bar-chart i { width:100%; height:var(--bar); min-height:6px; border-radius:8px 8px 3px 3px; background:linear-gradient(180deg,#ff7a36,var(--ios-orange)); box-shadow:0 8px 20px rgba(255,107,34,.15); animation:bar-rise .65s cubic-bezier(.16,1,.3,1) both }
+.ios-line-chart { position:relative; height:210px; margin-top:22px; padding-top:10px; border-top:1px solid var(--ff-line) }
+.ios-line-chart svg { display:block; width:100%; height:180px; overflow:visible }
+.activity-grid-line { stroke:rgba(255,255,255,.075); stroke-width:1; vector-effect:non-scaling-stroke }
+.activity-line-area { fill:url(#activityAreaGradient) }
+.activity-line-path { fill:none; stroke:var(--ios-orange); stroke-width:5; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; filter:drop-shadow(0 8px 10px rgba(255,107,34,.3)); stroke-dasharray:1200; animation:line-draw .85s cubic-bezier(.16,1,.3,1) both }
+.activity-line-point { fill:#1c1c1f; stroke:#ff7a36; stroke-width:4; vector-effect:non-scaling-stroke }
+.activity-line-labels { position:absolute; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(7,1fr); color:var(--ff-secondary); font-size:.72rem; font-weight:700; text-align:center }
+.activity-live-status { display:block; margin-top:8px; color:var(--ff-secondary); font-size:.75rem }
 .ios-quick-log { display:grid; grid-template-columns:auto repeat(3,minmax(120px,1fr)); align-items:stretch; gap:12px; margin-top:22px }
 .ios-quick-log h4 { align-self:center; margin:0 12px 0 0; font-size:1.35rem }
 .ios-quick-button { min-height:76px; display:flex; align-items:center; gap:12px; padding:14px 18px; border-radius:20px; color:var(--ff-text); font:inherit; font-weight:650; cursor:pointer; transition:transform .22s cubic-bezier(.16,1,.3,1),border-color .2s ease }
@@ -377,6 +385,7 @@ dialog { border-radius:26px; background:#1c1d22; box-shadow:0 35px 100px rgba(0,
 .ios-health-card p { margin:0; color:var(--ff-secondary); line-height:1.45 }
 .ios-health-card.blue .ios-card-title { color:var(--ios-blue) }.ios-health-card.green .ios-card-title { color:var(--ios-green) }.ios-health-card.purple .ios-card-title { color:var(--ios-purple) }.ios-health-card.pink .ios-card-title { color:var(--ios-pink) }.ios-health-card.cyan .ios-card-title { color:var(--ios-cyan) }
 @keyframes bar-rise { from { height:0; opacity:.3 } }
+@keyframes line-draw { from { stroke-dashoffset:1200; opacity:.35 } to { stroke-dashoffset:0; opacity:1 } }
 @keyframes page-arrive { from { opacity:0; transform:translateY(12px) } to { opacity:1; transform:translateY(0) } }
 @keyframes hero-float { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-7px) } }
 
@@ -408,7 +417,7 @@ dialog { border-radius:26px; background:#1c1d22; box-shadow:0 35px 100px rgba(0,
   .topbar,.mobile-nav,.workspace-tabs,.toast { background:#1b1c22; -webkit-backdrop-filter:none; backdrop-filter:none }
 }
 @media(prefers-reduced-motion:reduce) {
-  .summary-page,.content-section,.start-card img,.page-illustration,.ios-bar-chart i { animation:none!important }
+  .summary-page,.content-section,.start-card img,.page-illustration,.ios-bar-chart i,.activity-line-path { animation:none!important }
   .health-card:hover,.quick-actions a:hover,.class-card:hover,.plan-card:hover,.profile-orb:hover { transform:none }
 }
 
@@ -427,6 +436,7 @@ body[data-role="Trainer"] .account-intro{border-inline-start:4px solid #32d74b;p
 .trainer-card{display:grid;grid-template-rows:1fr auto auto;gap:16px}
 .trainer-card .button{width:100%}
 .trainer-avatar{width:54px;height:54px;display:grid;place-items:center;margin-bottom:18px;border-radius:17px;background:linear-gradient(145deg,#ff375f,#bf5af2);color:#fff;font-weight:800;letter-spacing:-.03em;box-shadow:0 12px 30px rgba(191,90,242,.2)}
+.trainer-portrait{width:88px;height:88px;object-fit:contain;padding:8px;border-radius:24px;background:linear-gradient(145deg,rgba(255,55,95,.18),rgba(41,151,255,.12));border:1px solid rgba(255,255,255,.09)}
 .trainer-booking-dialog{width:min(560px,calc(100vw - 28px))}
 .trainer-booking-dialog form{display:grid;gap:14px}
 .trainer-booking-dialog label{display:grid;gap:7px;color:var(--ff-secondary);font-size:.82rem;font-weight:700}
