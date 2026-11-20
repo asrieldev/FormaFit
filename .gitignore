@@ -1,0 +1,26 @@
+# Visual Studio and .NET build outputs
+.vs/
+**/bin/
+**/obj/
+TestResults/
+
+# Local publish, logs, databases, and temporary files
+output/
+tmp/
+*.log
+*.db
+*.db-shm
+*.db-wal
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.production.example
+appsettings.Development.local.json
+secrets.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.user
+*.suo

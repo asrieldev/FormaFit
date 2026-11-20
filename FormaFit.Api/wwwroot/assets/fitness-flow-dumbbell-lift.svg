@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" fill="none" stroke="#26394b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <metadata>{"id":"fitness-flow-dumbbell-lift","name":"Dumbbell lift","author":"AssetPolish","license":"CC0-1.0","source":"AssetPolish original colour-motion artwork","sourceUrl":"https://www.assetpolish.com/assets/fitness-flow/","sourceVersion":"original-colour-motion-2026-10-26"}</metadata>
+  <title>Animated dumbbell lift</title>
+  <style>
+    .ap-art &gt; .motion{transform-box:fill-box;transform-origin:center;animation:ap-motion-0 2.55s cubic-bezier(.77,0,.175,1) 0s infinite}
+    @keyframes ap-motion-0{0%,100%{transform:translate(0,0)}45%,70%{transform:translate(0px,-6px)}}
+    @media(prefers-reduced-motion:reduce){.ap-art &gt; .motion{animation:none}}
+  </style>
+  <g class="ap-art"><g class="motion bob"><path d="M16 25h32M8 18v14m8-17v20m32-20v20m8-17v14" fill="#aa91ec"/><rect x="4" y="17" width="8" height="16" rx="2" fill="#ff806b"/><rect x="52" y="17" width="8" height="16" rx="2" fill="#71c5e8"/></g></g>
+</svg>

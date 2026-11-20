@@ -1,0 +1,27 @@
+.name-fields[hidden] {
+  display: none;
+}
+
+dialog {
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.role-workspace{margin-top:30px;padding-top:28px;border-top:1px solid #304158}
+.role-workspace>p{color:#9baabd}
+.workspace-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.workspace-metrics div{padding:15px;border-radius:13px;background:#18273a;border:1px solid #304158;text-align:center}
+.workspace-metrics strong{display:block;color:#fff;font:800 1.5rem Manrope}
+.workspace-metrics span{font-size:.68rem;color:#9baabd}
+.workspace-lists,.workspace-forms{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+.workspace-list,.workspace-form{padding:17px;border-radius:14px;background:#18273a;border:1px solid #304158}
+.workspace-list h4,.workspace-form h4{margin:0 0 12px;color:#fff}
+.workspace-list p{margin:8px 0;color:#b7c2ce;font-size:.78rem}
+.workspace-field{display:block;margin:10px 0;color:#c6d0da;font-size:.72rem;font-weight:700}
+.workspace-field input{margin-top:5px}
+.workspace-form .button{margin-top:8px}
+.workspace-reference{font-size:.72rem;line-height:1.7}
+.attendance-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #304158}
+.attendance-row span{font-size:.75rem}
+.attendance-row .button{padding:7px 10px;font-size:.68rem}
+@media(max-width:720px){.workspace-metrics,.workspace-lists,.workspace-forms{grid-template-columns:1fr}}

@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.git/
+output/
+TestResults/
+*.user
+*.suo
+*.pfx
+*.key
+*.cer
+.env
