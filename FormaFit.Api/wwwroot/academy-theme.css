@@ -13,9 +13,9 @@
   --ff-line:var(--academy-line);
   --ff-accent:var(--academy-red);
 }
-html{overflow-x:hidden;background:var(--academy-white)}
-body{overflow-x:hidden;background:var(--academy-white);color:var(--academy-ink)}
-main{background:linear-gradient(180deg,#eaf7fd 0,var(--academy-white) 38rem)}
+html{min-height:100%;overflow-x:hidden;background:var(--academy-white)}
+body{min-height:100vh;display:flex;flex-direction:column;padding-bottom:0!important;overflow-x:hidden;background:var(--academy-white);color:var(--academy-ink)}
+main{flex:1 0 auto;background:linear-gradient(180deg,#eaf7fd 0,var(--academy-white) 38rem)}
 .topbar{
   min-height:72px;height:auto;padding-block:8px;background:rgba(248,250,252,.68);
   border:1px solid rgba(255,255,255,.82);box-shadow:0 16px 42px rgba(35,89,119,.16),inset 0 1px 0 rgba(255,255,255,.92);
@@ -29,21 +29,22 @@ main{background:linear-gradient(180deg,#eaf7fd 0,var(--academy-white) 38rem)}
 #authButton{border:1px solid rgba(44,153,214,.24);background:rgba(255,255,255,.5);color:var(--academy-ink)}
 .role-badge,body[data-role="Admin"] .role-badge,body[data-role="Trainer"] .role-badge{border-color:rgba(44,153,214,.24);background:rgba(255,255,255,.42);color:#37677f}
 body[data-role="Admin"] .nav-book-cta,body[data-role="Trainer"] .nav-book-cta{display:none}
-.summary-page{width:min(100%,1600px);padding-top:42px;color:var(--academy-ink)}
+.summary-page{width:min(100%,1600px);padding-top:32px;color:var(--academy-ink)}
+#home.summary-page{padding-bottom:24px}
 #home .summary-header{display:none}
 .academy-hero{
-  min-height:620px;grid-template-columns:minmax(0,.83fr) minmax(420px,1.17fr);padding:clamp(32px,5vw,74px);
+  position:relative;min-height:540px;grid-template-columns:minmax(0,.83fr) minmax(400px,1.17fr);padding:clamp(30px,4vw,58px);overflow:hidden;
   border:0;border-radius:32px;background:var(--academy-blue);color:#fff;box-shadow:0 30px 80px rgba(24,126,185,.25)
 }
 .academy-hero::before{content:"";position:absolute;width:390px;height:390px;right:9%;top:5%;border-radius:50%;background:rgba(248,250,252,.13);filter:blur(1px)}
 .academy-hero::after{content:"";position:absolute;width:560px;height:170px;right:-7%;bottom:-12%;border-radius:50%;background:rgba(248,250,252,.32);transform:rotate(-8deg)}
 .academy-hero-copy{position:relative;z-index:3}.academy-hero .metric-label{color:var(--academy-red);font-size:.8rem;letter-spacing:.18em}
-.academy-hero h2{margin:16px 0 18px;font-size:clamp(4.25rem,9vw,9rem);font-weight:820;line-height:.76;letter-spacing:-.085em;color:#fff;text-wrap:balance}
+.academy-hero h2{margin:14px 0 16px;font-size:clamp(4rem,8vw,7.6rem);font-weight:820;line-height:.78;letter-spacing:-.085em;color:#fff;text-wrap:balance}
 .academy-hero p:not(.metric-label){max-width:500px;color:rgba(255,255,255,.88);font-size:1.06rem;line-height:1.65}
 .academy-hero .button-primary{background:var(--academy-red);color:#fff}.academy-hero .button-ghost{border-color:rgba(255,255,255,.72);background:#fff;color:var(--academy-blue)}
-.academy-hero-visual{position:relative;z-index:2;min-height:440px;display:grid;place-items:end center;align-self:stretch}
+.academy-hero-visual{position:relative;z-index:2;min-height:370px;display:grid;place-items:end center;align-self:stretch}
 .academy-hero-visual>span{position:absolute;inset:8% 0 auto;text-align:center;color:rgba(255,255,255,.16);font-size:clamp(4rem,10vw,9rem);font-weight:900;letter-spacing:-.08em}
-.academy-hero .academy-hero-visual img{width:min(100%,650px);height:460px;object-fit:contain;filter:drop-shadow(0 28px 28px rgba(8,62,94,.23));transform:none;animation:hero-float 5.5s ease-in-out infinite}
+.academy-hero .academy-hero-visual img{width:min(100%,600px);height:390px;object-fit:contain;filter:drop-shadow(0 24px 26px rgba(8,62,94,.21));transform:none;animation:hero-float 5.5s ease-in-out infinite}
 .health-card,.quick-actions a,.class-card,.plan-card,.account-item,.workspace-list,.workspace-form,.workspace-metrics div,.fitness-card,.activity-chart,.illustration-rail figure{
   border-color:var(--academy-line)!important;background:#fff!important;color:var(--academy-ink)!important;box-shadow:0 16px 45px rgba(34,91,122,.09)!important
 }
@@ -76,12 +77,12 @@ body[data-role="Admin"] .account-intro{padding:22px;border:1px solid rgba(44,153
 .workspace-form input,.workspace-form select,.workspace-form textarea,.filter-bar input,.filter-bar select{border-color:var(--academy-line);background:#f7fbfd;color:var(--academy-ink)}
 .danger-zone{border-color:rgba(235,47,51,.3)!important;background:linear-gradient(145deg,#fff,#fff4f4)!important}
 dialog{border-color:rgba(44,153,214,.25);background:#fff;color:var(--academy-ink)}dialog label,.dialog-copy{color:#557080}dialog input,dialog select,dialog textarea{border-color:var(--academy-line);background:#f3f9fc;color:var(--academy-ink)}.dialog-close{color:var(--academy-ink)}
-footer{min-height:60px;padding:10px clamp(20px,5vw,76px);background:#fff;color:#557080;border-top:2px solid var(--academy-red);box-shadow:0 -6px 20px rgba(34,91,122,.07)}footer .brand{color:var(--academy-ink)}footer .brand strong>span,footer div a{color:var(--academy-blue)}footer .brand-mark{width:32px;height:32px;border-radius:10px;background:var(--academy-blue);color:#fff;box-shadow:none}footer p{margin:0;font-size:.8rem}footer div{gap:1px;color:#557080;font-size:.68rem}
+footer{min-height:60px;flex:0 0 auto;padding:10px clamp(20px,5vw,76px);background:#fff;color:#557080;border-top:2px solid var(--academy-red);box-shadow:0 -6px 20px rgba(34,91,122,.07)}footer .brand{color:var(--academy-ink)}footer .brand strong>span,footer div a{color:var(--academy-blue)}footer .brand-mark{width:32px;height:32px;border-radius:10px;background:var(--academy-blue);color:#fff;box-shadow:none}footer p{margin:0;font-size:.8rem}footer div{gap:1px;color:#557080;font-size:.68rem}
 .mobile-nav{background:rgba(248,250,252,.9);border-color:rgba(44,153,214,.25);box-shadow:0 18px 48px rgba(28,97,136,.2)}.mobile-nav a{color:#67808f}.mobile-nav a.active{color:var(--academy-blue)}.mobile-nav a[data-route="schedule"]{background:var(--academy-red);color:#fff}
 :where(a,button,input,select,textarea,summary):focus-visible{outline-color:var(--academy-red)!important}
 @media(max-width:1180px){.nav-book-cta{display:none}.academy-hero{grid-template-columns:1fr 1fr}.academy-hero h2{font-size:clamp(4rem,10vw,7rem)}}
 @media(max-width:720px){
-  .topbar{min-height:68px;padding-block:7px}.summary-page{width:100%;padding:18px 14px 104px}.academy-hero{min-height:650px;display:flex;flex-direction:column;padding:32px 24px 0;border-radius:28px;overflow:hidden}
+  body{padding-bottom:80px!important}.topbar{min-height:68px;padding-block:7px}.summary-page{width:100%;padding:18px 14px 104px}.academy-hero{min-height:600px;display:flex;flex-direction:column;padding:30px 22px 0;border-radius:28px;overflow:hidden}
   .academy-hero h2{font-size:clamp(4rem,19vw,6.2rem)}.academy-hero p:not(.metric-label){font-size:.96rem}.academy-hero .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .academy-hero-visual{width:100%;min-height:250px}.academy-hero .academy-hero-visual img{width:100%;height:260px}.academy-hero-visual>span{font-size:18vw}
   .section-heading{padding:24px 20px}.workspace-tabs{top:74px}
@@ -172,22 +173,22 @@ body[data-role="Admin"] footer{background:#fff;color:#557080}
 /* Compact dashboard cards and a calendar-first training week. */
 #home .summary-grid{align-items:start;gap:12px}
 #home .health-card{min-height:142px;padding:14px 16px;border-radius:18px}
-#home .activity-card{min-height:196px}
+#home .activity-card{min-height:174px;padding:12px 14px}
 #home .health-card>a{min-height:32px;margin:-5px -4px 0;padding:4px}
 #home .health-card>a>span:last-child{font-size:1.5rem}
 #home .health-card h2{margin:2px 0 5px;font-size:1rem}
 #home .health-card h2 strong{font-size:1.75rem}
 #home .health-card p{margin:5px 0 0;font-size:.82rem;line-height:1.35}
-#home .week-calendar-heading{align-items:center;margin:0 0 6px}
+#home .week-calendar-heading{align-items:center;margin:0 0 4px}
 #home .week-calendar-heading h2 strong{font-size:1.6rem}
 #home .week-calendar-heading>div>strong{font-size:.78rem}
 #home .week-calendar-heading>div>span{font-size:.68rem}
-#home .week-calendar{gap:5px}
-#home .week-day{min-height:61px;grid-template-rows:auto auto 5px auto;gap:1px;border-radius:11px;padding:4px 2px}
+#home .week-calendar{gap:4px}
+#home .week-day{min-height:50px;grid-template-rows:auto auto 4px auto;gap:0;border-radius:10px;padding:3px 2px}
 #home .week-day-name{font-size:.6rem}
-#home .week-day-number{width:23px;height:23px;font-size:.76rem}
+#home .week-day-number{width:21px;height:21px;font-size:.72rem}
 #home .week-day-count{font-size:.56rem}
-#home .calendar-agenda{min-height:37px;margin-top:7px;padding-top:7px}
+#home .calendar-agenda{min-height:30px;margin-top:5px;padding:5px 6px 0}
 #home .calendar-agenda strong{font-size:.76rem}
 #home .calendar-agenda span{font-size:.66rem}
 #home .quick-actions{margin-top:24px}
