@@ -76,7 +76,7 @@ body[data-role="Admin"] .account-intro{padding:22px;border:1px solid rgba(44,153
 .workspace-form input,.workspace-form select,.workspace-form textarea,.filter-bar input,.filter-bar select{border-color:var(--academy-line);background:#f7fbfd;color:var(--academy-ink)}
 .danger-zone{border-color:rgba(235,47,51,.3)!important;background:linear-gradient(145deg,#fff,#fff4f4)!important}
 dialog{border-color:rgba(44,153,214,.25);background:#fff;color:var(--academy-ink)}dialog label,.dialog-copy{color:#557080}dialog input,dialog select,dialog textarea{border-color:var(--academy-line);background:#f3f9fc;color:var(--academy-ink)}.dialog-close{color:var(--academy-ink)}
-footer{min-height:84px;padding:18px clamp(20px,5vw,76px);background:linear-gradient(135deg,#2c99d6,#2387bd);color:rgba(255,255,255,.88);border-top:3px solid var(--academy-red);box-shadow:0 -10px 30px rgba(35,128,180,.1)}footer .brand,footer .brand strong>span,footer div a{color:#fff}footer .brand-mark{width:36px;height:36px;background:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}footer p{margin:0;font-size:.88rem}footer div{gap:3px;font-size:.72rem}
+footer{min-height:60px;padding:10px clamp(20px,5vw,76px);background:#fff;color:#557080;border-top:2px solid var(--academy-red);box-shadow:0 -6px 20px rgba(34,91,122,.07)}footer .brand{color:var(--academy-ink)}footer .brand strong>span,footer div a{color:var(--academy-blue)}footer .brand-mark{width:32px;height:32px;border-radius:10px;background:var(--academy-blue);color:#fff;box-shadow:none}footer p{margin:0;font-size:.8rem}footer div{gap:1px;color:#557080;font-size:.68rem}
 .mobile-nav{background:rgba(248,250,252,.9);border-color:rgba(44,153,214,.25);box-shadow:0 18px 48px rgba(28,97,136,.2)}.mobile-nav a{color:#67808f}.mobile-nav a.active{color:var(--academy-blue)}.mobile-nav a[data-route="schedule"]{background:var(--academy-red);color:#fff}
 :where(a,button,input,select,textarea,summary):focus-visible{outline-color:var(--academy-red)!important}
 @media(max-width:1180px){.nav-book-cta{display:none}.academy-hero{grid-template-columns:1fr 1fr}.academy-hero h2{font-size:clamp(4rem,10vw,7rem)}}
@@ -163,25 +163,33 @@ body[data-role="Admin"] .workspace-form input,body[data-role="Admin"] .workspace
 body[data-role="Admin"] .workspace-form input:focus,body[data-role="Admin"] .workspace-form select:focus,body[data-role="Admin"] .workspace-form textarea:focus{border-color:#50b7ec;box-shadow:0 0 0 3px rgba(44,153,214,.18)}
 body[data-role="Admin"] .danger-zone{border-color:rgba(235,47,51,.25)!important;background:linear-gradient(145deg,#251316,#120d11)!important}
 body[data-role="Admin"] .button-quiet{border:1px solid rgba(255,255,255,.12);background:#202a34;color:#f8fafc}
-body[data-role="Admin"] footer{background:linear-gradient(135deg,#2c99d6,#176f9f);color:rgba(255,255,255,.9)}
+body[data-role="Admin"] footer{background:#fff;color:#557080}
 @media(max-width:1100px){body[data-role="Admin"] .account-section{grid-template-columns:1fr;padding-inline:22px}body[data-role="Admin"] .account-intro{position:static}body[data-role="Admin"] .workspace-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1100px){body[data-role="Member"] .account-section,body[data-role="Trainer"] .account-section{grid-template-columns:1fr;padding-inline:22px}body[data-role="Member"] .account-intro,body[data-role="Trainer"] .account-intro{position:static}}
 @media(max-width:620px){body[data-role="Admin"] .account-section{padding:92px 14px 100px}body[data-role="Admin"] .workspace-metrics{grid-template-columns:1fr 1fr}body[data-role="Admin"] .workspace-tabs{top:74px}}
 @media(max-width:620px){body[data-role="Member"] .account-section,body[data-role="Trainer"] .account-section{padding:92px 14px 100px}.workspace-profile{padding:14px}.workspace-profile-mark{width:48px;height:48px;border-radius:15px}}
 
 /* Compact dashboard cards and a calendar-first training week. */
-#home .summary-grid{gap:12px}
-#home .health-card{min-height:188px;padding:18px;border-radius:22px}
-#home .activity-card{min-height:286px}
-#home .health-card>a{min-height:38px;margin:-7px -5px 2px;padding:5px}
-#home .health-card h2{margin:5px 0 8px;font-size:1.18rem}
-#home .health-card h2 strong{font-size:2.15rem}
-#home .health-card p{margin:8px 0 0;font-size:.9rem;line-height:1.45}
-#home .week-calendar-heading{margin:3px 0 10px}
-#home .week-calendar{gap:6px}
-#home .week-day{min-height:82px;border-radius:13px;padding:6px 2px}
-#home .week-day-number{width:28px;height:28px;font-size:.9rem}
-#home .calendar-agenda{min-height:58px;margin-top:10px;padding-top:10px}
+#home .summary-grid{align-items:start;gap:12px}
+#home .health-card{min-height:142px;padding:14px 16px;border-radius:18px}
+#home .activity-card{min-height:196px}
+#home .health-card>a{min-height:32px;margin:-5px -4px 0;padding:4px}
+#home .health-card>a>span:last-child{font-size:1.5rem}
+#home .health-card h2{margin:2px 0 5px;font-size:1rem}
+#home .health-card h2 strong{font-size:1.75rem}
+#home .health-card p{margin:5px 0 0;font-size:.82rem;line-height:1.35}
+#home .week-calendar-heading{align-items:center;margin:0 0 6px}
+#home .week-calendar-heading h2 strong{font-size:1.6rem}
+#home .week-calendar-heading>div>strong{font-size:.78rem}
+#home .week-calendar-heading>div>span{font-size:.68rem}
+#home .week-calendar{gap:5px}
+#home .week-day{min-height:61px;grid-template-rows:auto auto 5px auto;gap:1px;border-radius:11px;padding:4px 2px}
+#home .week-day-name{font-size:.6rem}
+#home .week-day-number{width:23px;height:23px;font-size:.76rem}
+#home .week-day-count{font-size:.56rem}
+#home .calendar-agenda{min-height:37px;margin-top:7px;padding-top:7px}
+#home .calendar-agenda strong{font-size:.76rem}
+#home .calendar-agenda span{font-size:.66rem}
 #home .quick-actions{margin-top:24px}
 #home .quick-actions>h2{margin-bottom:10px;font-size:1.45rem}
 #home .quick-actions a{min-height:78px;padding:12px 14px;border-radius:17px}
@@ -203,4 +211,4 @@ body[data-role="Admin"] footer{background:linear-gradient(135deg,#2c99d6,#176f9f
 .training-calendar-day.active .training-calendar-track i{background:var(--academy-red)}
 .training-calendar-today{color:var(--academy-red);font-size:.62rem;font-weight:750}
 @media(max-width:820px){.training-calendar-grid{grid-template-columns:repeat(7,minmax(68px,1fr));overflow-x:auto;padding-bottom:8px}.training-week-calendar{overflow-x:hidden}.training-calendar-day{min-height:110px}footer{align-items:flex-start;flex-wrap:wrap;gap:12px}}
-@media(max-width:620px){#home .health-card{min-height:0}#home .activity-card{min-height:0}.training-week-calendar{padding:14px!important;border-radius:18px!important}footer{min-height:76px;padding:14px 18px 90px}footer>p{display:none}}
+@media(max-width:620px){#home .health-card{min-height:0}#home .activity-card{min-height:0}.training-week-calendar{padding:14px!important;border-radius:18px!important}footer{min-height:60px;padding:10px 18px 84px}footer>p{display:none}}
